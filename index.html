@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AcquireShop — The premier marketplace to buy, sell, and scale digital businesses including SaaS, eCommerce, AI startups, domains, and more.">
+<meta name="keywords" content="buy online business, sell website, digital marketplace, SaaS marketplace, AI startups for sale, acquire digital business">
+<meta name="author" content="AcquireShop">
+<meta property="og:title" content="AcquireShop — Buy • Sell • Scale Digital Businesses">
+<meta property="og:description" content="The premier marketplace for acquiring and selling online businesses.">
+<meta property="og:type" content="website">
+<title>AcquireShop — Buy • Sell • Scale Digital Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & VARIABLES ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050816;--surface:#0F172A;--card:rgba(255,255,255,0.06);
+  --card-hover:rgba(255,255,255,0.1);--primary:#00E5FF;--secondary:#8B5CF6;
+  --accent:#22D3EE;--highlight:#FFD166;--success:#10B981;
+  --text:#FFFFFF;--muted:#CBD5E1;--border:rgba(255,255,255,0.08);
+  --glow-p:0 0 20px rgba(0,229,255,0.3),0 0 60px rgba(0,229,255,0.1);
+  --glow-s:0 0 20px rgba(139,92,246,0.3),0 0 60px rgba(139,92,246,0.1);
+  --ease:cubic-bezier(.25,.46,.45,.94);--trans:all .4s var(--ease);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit;transition:var(--trans)}
+ul{list-style:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;border:none;outline:none;font-family:inherit}
+input,textarea,select{font-family:inherit;outline:none}
+::selection{background:rgba(0,229,255,.3);color:#fff}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;z-index:100000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.ld-logo{display:flex;align-items:center;gap:12px}
+.ld-icon{position:relative;width:44px;height:44px}
+.ld-bag{width:32px;height:26px;border:2.5px solid var(--primary);border-radius:0 0 7px 7px;position:absolute;bottom:2px;left:50%;transform:translateX(-50%)}
+.ld-bag::before{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:14px;height:12px;border:2.5px solid var(--primary);border-bottom:none;border-radius:8px 8px 0 0}
+.ld-arr{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:2px;height:14px;background:var(--primary)}
+.ld-arr::after{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid var(--primary)}
+.ld-txt{font-family:'Poppins',sans-serif;font-size:26px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ld-bar{width:180px;height:3px;background:var(--border);border-radius:3px;overflow:hidden}
+.ld-fill{width:0;height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:3px;animation:ldBar 1.6s ease forwards}
+@keyframes ldBar{to{width:100%}}
+
+/* ===== SCROLL PROGRESS ===== */
+#scrollProg{position:fixed;top:0;left:0;height:3px;z-index:99998;background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));width:0;transition:width .05s linear}
+
+/* ===== CURSOR GLOW ===== */
+#cursorGlow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(0,229,255,.07) 0%,transparent 70%);transform:translate(-50%,-50%);z-index:99990;will-change:left,top}
+
+/* ===== PARTICLES ===== */
+#particleCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ===== NAVBAR ===== */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:99999;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(5,8,22,.5);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid transparent;transition:var(--trans)}
+#navbar.scrolled{background:rgba(5,8,22,.92);border-bottom-color:var(--border);box-shadow:0 4px 40px rgba(0,0,0,.3)}
+.nav-logo{display:flex;align-items:center;gap:10px;z-index:2}
+.nl-icon{position:relative;width:34px;height:34px;transition:var(--trans)}
+.nl-bag{width:26px;height:20px;border:2px solid var(--primary);border-radius:0 0 5px 5px;position:absolute;bottom:3px;left:50%;transform:translateX(-50%);transition:var(--trans)}
+.nl-bag::before{content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:11px;height:9px;border:2px solid var(--primary);border-bottom:none;border-radius:6px 6px 0 0;transition:var(--trans)}
+.nl-arr{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:2px;height:10px;background:var(--primary);transition:var(--trans)}
+.nl-arr::after{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid var(--primary);transition:var(--trans)}
+.nav-logo:hover .nl-icon{transform:translateY(-3px);filter:drop-shadow(0 0 10px rgba(0,229,255,.5))}
+.nav-logo:hover .nl-bag,.nav-logo:hover .nl-bag::before{border-color:var(--secondary)}
+.nav-logo:hover .nl-arr{background:var(--secondary)}
+.nav-logo:hover .nl-arr::after{border-bottom-color:var(--secondary)}
+.nl-text{font-family:'Poppins',sans-serif;font-size:19px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-menu{display:flex;align-items:center;gap:30px}
+.nav-menu a{font-size:13.5px;font-weight:500;color:var(--muted);position:relative;padding:4px 0;letter-spacing:.2px}
+.nav-menu a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:2px;transition:width .3s ease}
+.nav-menu a:hover,.nav-menu a.active{color:var(--text)}
+.nav-menu a:hover::after,.nav-menu a.active::after{width:100%}
+.nav-cta{padding:10px 24px;border-radius:8px;font-size:13.5px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--bg);position:relative;overflow:hidden;transition:var(--trans)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:var(--glow-p)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;padding:6px;z-index:2}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:var(--trans);display:block}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mob-menu{display:none;position:fixed;top:70px;left:0;right:0;bottom:0;background:rgba(5,8,22,.98);backdrop-filter:blur(24px);padding:40px 30px;z-index:99998;flex-direction:column;gap:8px;overflow-y:auto}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:18px;font-weight:500;color:var(--muted);padding:14px 0;border-bottom:1px solid var(--border);transition:var(--trans)}
+.mob-menu a:hover,.mob-menu a.active{color:var(--primary);padding-left:8px}
+
+/* ===== SHARED SECTION STYLES ===== */
+section{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:100px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.18);font-size:12.5px;font-weight:600;color:var(--primary);margin-bottom:18px;letter-spacing:.6px;text-transform:uppercase}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--primary);animation:badgePulse 2s ease infinite}
+@keyframes badgePulse{0%,100%{opacity:1}50%{opacity:.4}}
+.stitle{font-family:'Poppins',sans-serif;font-size:clamp(28px,5vw,46px);font-weight:800;line-height:1.12;margin-bottom:14px}
+.ssub{font-size:16.5px;color:var(--muted);max-width:580px;line-height:1.7}
+.grad-text{background:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 200%;animation:gShift 5s ease infinite}
+@keyframes gShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:110px 24px 80px;position:relative;overflow:hidden}
+.h-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 20%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 20%,transparent 100%)}
+.h-blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:bFloat 10s ease-in-out infinite}
+.hb1{width:520px;height:520px;background:rgba(0,229,255,.18);top:-120px;right:-80px}
+.hb2{width:420px;height:420px;background:rgba(139,92,246,.18);bottom:-80px;left:-120px;animation-delay:-4s}
+.hb3{width:280px;height:280px;background:rgba(34,211,238,.12);top:45%;left:48%;animation-delay:-7s}
+@keyframes bFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(25px,-25px) scale(1.04)}66%{transform:translate(-20px,20px) scale(.96)}}
+.h-content{text-align:center;position:relative;z-index:2;max-width:880px}
+.h-title{font-family:'Poppins',sans-serif;font-size:clamp(34px,7vw,70px);font-weight:900;line-height:1.06;margin-bottom:24px;letter-spacing:-1.5px}
+.h-title .line{display:block}
+.h-sub{font-size:clamp(15px,2.4vw,19px);color:var(--muted);max-width:620px;margin:0 auto 40px;line-height:1.7}
+.h-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+.btn-p{padding:15px 34px;border-radius:11px;font-size:15.5px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--bg);position:relative;overflow:hidden;transition:var(--trans);display:inline-flex;align-items:center;gap:8px}
+.btn-p:hover{transform:translateY(-2px);box-shadow:var(--glow-p)}
+.btn-s{padding:15px 34px;border-radius:11px;font-size:15.5px;font-weight:700;background:var(--card);color:var(--text);border:1px solid var(--border);backdrop-filter:blur(10px);transition:var(--trans);display:inline-flex;align-items:center;gap:8px}
+.btn-s:hover{background:var(--card-hover);border-color:rgba(0,229,255,.3);transform:translateY(-2px)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.3);transform:scale(0);animation:ripAnim .6s ease-out;pointer-events:none}
+@keyframes ripAnim{to{transform:scale(4);opacity:0}}
+.h-card{max-width:680px;margin:0 auto;padding:26px 30px;background:rgba(255,255,255,.035);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:18px;display:flex;align-items:center;justify-content:space-around;gap:20px;flex-wrap:wrap}
+.hc-stat{text-align:center}
+.hc-num{font-family:'Poppins',sans-serif;font-size:26px;font-weight:800}
+.hc-lbl{font-size:11px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:1.2px}
+.hc-div{width:1px;height:36px;background:var(--border)}
+.h-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.h-scroll span{font-size:10px;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase}
+.h-mouse{width:22px;height:36px;border:2px solid rgba(255,255,255,.18);border-radius:11px;position:relative}
+.h-mouse::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:7px;background:var(--primary);border-radius:3px;animation:scrlD 1.5s ease-in-out infinite}
+@keyframes scrlD{0%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(13px)}}
+
+/* ===== TYPING CURSOR ===== */
+.type-cursor{display:inline-block;width:3px;height:.85em;background:var(--primary);margin-left:3px;vertical-align:middle;animation:blink .7s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ===== MARKETPLACE ===== */
+#marketplace{padding:110px 0}
+.mp-head{text-align:center;margin-bottom:56px}
+.mp-head .ssub{margin:0 auto}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.biz-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:var(--trans);position:relative}
+.biz-card:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.22);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.bc-img{height:170px;position:relative;overflow:hidden}
+.bc-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:38px}
+.bc-cat{position:absolute;top:10px;left:10px;padding:4px 11px;border-radius:6px;font-size:10.5px;font-weight:700;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);text-transform:uppercase;letter-spacing:.6px}
+.bc-price{position:absolute;top:10px;right:10px;padding:4px 12px;border-radius:6px;font-size:13px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--bg)}
+.bc-body{padding:18px 20px 20px}
+.bc-name{font-family:'Poppins',sans-serif;font-size:17px;font-weight:700;margin-bottom:12px}
+.bc-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.bc-stat{background:rgba(255,255,255,.035);padding:9px 11px;border-radius:8px}
+.bc-stat-l{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.bc-stat-v{font-size:15px;font-weight:700;margin-top:2px}
+.bc-stat-v.grn{color:var(--success)}
+.bc-foot{display:flex;align-items:center;justify-content:space-between}
+.bc-stars{color:var(--highlight);font-size:13px;letter-spacing:1px}
+.bc-rnum{font-size:12.5px;color:var(--muted);margin-left:5px}
+.btn-buy{padding:8px 18px;border-radius:8px;font-size:12.5px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--bg);transition:var(--trans);position:relative;overflow:hidden}
+.btn-buy:hover{box-shadow:var(--glow-p);transform:translateY(-1px)}
+.va-wrap{text-align:center;margin-top:44px}
+.btn-out{padding:13px 34px;border-radius:11px;font-size:14.5px;font-weight:600;border:1px solid rgba(0,229,255,.28);color:var(--primary);background:transparent;transition:var(--trans);display:inline-flex;align-items:center;gap:8px}
+.btn-out:hover{background:rgba(0,229,255,.07);border-color:var(--primary)}
+
+/* ===== CATEGORIES ===== */
+#categories{padding:110px 0;position:relative}
+.sec-line{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.cat-head{text-align:center;margin-bottom:56px}
+.cat-head .ssub{margin:0 auto}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.cat-card{padding:30px 20px;border-radius:15px;background:var(--card);border:1px solid var(--border);text-align:center;transition:var(--trans);cursor:pointer;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;inset:0;border-radius:15px;background:linear-gradient(135deg,rgba(0,229,255,.04),rgba(139,92,246,.04));opacity:0;transition:var(--trans)}
+.cat-card:hover::before{opacity:1}
+.cat-card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.22);box-shadow:0 14px 44px rgba(0,0,0,.25)}
+.cat-icon{width:54px;height:54px;border-radius:13px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.14);transition:var(--trans)}
+.cat-card:hover .cat-icon{background:rgba(0,229,255,.14);box-shadow:0 0 24px rgba(0,229,255,.15)}
+.cat-name{font-family:'Poppins',sans-serif;font-size:15.5px;font-weight:700;margin-bottom:4px}
+.cat-cnt{font-size:12.5px;color:var(--muted)}
+
+/* ===== WHY US ===== */
+#features{padding:110px 0;position:relative}
+.wu-head{text-align:center;margin-bottom:56px}
+.wu-head .ssub{margin:0 auto}
+.wu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.wu-card{padding:30px;border-radius:15px;background:var(--card);border:1px solid var(--border);transition:var(--trans);position:relative;overflow:hidden}
+.wu-card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.18)}
+.wu-ico{width:46px;height:46px;border-radius:12px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;font-size:21px;background:linear-gradient(135deg,rgba(0,229,255,.1),rgba(139,92,246,.1));border:1px solid rgba(0,229,255,.12)}
+.wu-title{font-family:'Poppins',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px}
+.wu-desc{font-size:13.5px;color:var(--muted);line-height:1.75}
+
+/* ===== STATS ===== */
+#stats{padding:90px 0;position:relative}
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.st-item{padding:36px 16px}
+.st-num{font-family:'Poppins',sans-serif;font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1;margin-bottom:6px}
+.st-lbl{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-weight:500}
+
+/* ===== SERVICES ===== */
+#services{padding:110px 0;position:relative}
+.sv-head{text-align:center;margin-bottom:56px}
+.sv-head .ssub{margin:0 auto}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.sv-card{padding:32px;border-radius:16px;background:var(--card);border:1px solid var(--border);transition:var(--trans);position:relative;overflow:hidden}
+.sv-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--secondary));transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.sv-card:hover::after{transform:scaleX(1)}
+.sv-card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.18);box-shadow:0 14px 44px rgba(0,0,0,.25)}
+.sv-ico{width:50px;height:50px;border-radius:13px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;font-size:23px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.15)}
+.sv-title{font-family:'Poppins',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px}
+.sv-desc{font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:14px}
+.sv-link{font-size:13.5px;font-weight:600;color:var(--primary);display:inline-flex;align-items:center;gap:6px;transition:var(--trans)}
+.sv-link:hover{gap:10px}
+
+/* ===== PRICING ===== */
+#pricing{padding:110px 0;position:relative}
+.pr-head{text-align:center;margin-bottom:56px}
+.pr-head .ssub{margin:0 auto}
+.pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.pr-card{padding:34px;border-radius:18px;background:var(--card);border:1px solid var(--border);transition:var(--trans);position:relative}
+.pr-card:hover{transform:translateY(-6px)}
+.pr-card.feat{background:rgba(0,229,255,.035);border-color:rgba(0,229,255,.25);box-shadow:0 0 50px rgba(0,229,255,.07)}
+.pr-card.feat:hover{box-shadow:0 0 70px rgba(0,229,255,.12)}
+.pr-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 18px;border-radius:100px;font-size:11px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--bg);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.pr-name{font-family:'Poppins',sans-serif;font-size:19px;font-weight:700;margin-bottom:6px}
+.pr-desc{font-size:13.5px;color:var(--muted);margin-bottom:22px}
+.pr-amt{font-family:'Poppins',sans-serif;font-size:46px;font-weight:900}
+.pr-per{font-size:14px;color:var(--muted)}
+.pr-feats{margin-bottom:26px}
+.pr-feats li{padding:8px 0;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.035)}
+.pr-feats li:last-child{border-bottom:none}
+.pr-chk{color:var(--success);font-weight:700;font-size:15px}
+.pr-btn{width:100%;padding:13px;border-radius:11px;font-size:14.5px;font-weight:700;transition:var(--trans);text-align:center;display:block;position:relative;overflow:hidden}
+.pr-btn.pri{background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--bg)}
+.pr-btn.pri:hover{box-shadow:var(--glow-p)}
+.pr-btn.gho{background:transparent;border:1px solid var(--border);color:var(--text)}
+.pr-btn.gho:hover{border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.04)}
+
+/* ===== TESTIMONIALS ===== */
+#testimonials{padding:110px 0;position:relative;overflow:hidden}
+.ts-head{text-align:center;margin-bottom:56px}
+.ts-head .ssub{margin:0 auto}
+.car-wrap{position:relative;max-width:680px;margin:0 auto;overflow:hidden}
+.car-track{display:flex;transition:transform .5s var(--ease)}
+.car-slide{min-width:100%;padding:0 16px}
+.ts-card{padding:36px;border-radius:18px;background:var(--card);border:1px solid var(--border);text-align:center;backdrop-filter:blur(10px)}
+.ts-stars{color:var(--highlight);font-size:17px;letter-spacing:3px;margin-bottom:18px}
+.ts-text{font-size:15.5px;line-height:1.85;color:var(--muted);margin-bottom:26px;font-style:italic}
+.ts-author{display:flex;align-items:center;justify-content:center;gap:14px}
+.ts-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--bg);flex-shrink:0}
+.ts-info{text-align:left}
+.ts-name{font-weight:700;font-size:14.5px}
+.ts-biz{font-size:12.5px;color:var(--muted)}
+.car-dots{display:flex;justify-content:center;gap:8px;margin-top:26px}
+.car-dot{width:10px;height:10px;border-radius:50%;background:var(--border);border:none;transition:var(--trans);cursor:pointer}
+.car-dot.active{background:var(--primary);box-shadow:0 0 12px rgba(0,229,255,.4);width:28px;border-radius:5px}
+
+/* ===== FAQ ===== */
+#faq{padding:110px 0;position:relative}
+.faq-head{text-align:center;margin-bottom:56px}
+.faq-head .ssub{margin:0 auto}
+.faq-list{max-width:740px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:13px;margin-bottom:10px;background:var(--card);overflow:hidden;transition:var(--trans)}
+.faq-item:hover{border-color:rgba(0,229,255,.15)}
+.faq-item.on{border-color:rgba(0,229,255,.28)}
+.faq-q{width:100%;padding:18px 22px;background:none;color:var(--text);font-size:14.5px;font-weight:600;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.faq-ico{width:26px;height:26px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(0,229,255,.07);font-size:15px;color:var(--primary);transition:var(--trans)}
+.faq-item.on .faq-ico{transform:rotate(45deg);background:rgba(0,229,255,.14)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a-in{padding:0 22px 18px;font-size:13.5px;color:var(--muted);line-height:1.85}
+
+/* ===== CONTACT ===== */
+#contact{padding:110px 0;position:relative}
+.ct-head{text-align:center;margin-bottom:56px}
+.ct-head .ssub{margin:0 auto}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.ct-form{display:flex;flex-direction:column;gap:14px}
+.fg label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.6px}
+.fg input,.fg select,.fg textarea{width:100%;padding:13px 15px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid var(--border);color:var(--text);font-size:14.5px;transition:var(--trans)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(0,229,255,.4);box-shadow:0 0 0 3px rgba(0,229,255,.07)}
+.fg select option{background:var(--surface);color:var(--text)}
+.fg textarea{resize:vertical;min-height:110px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct-info{display:flex;flex-direction:column;gap:20px}
+.ct-card{padding:22px;border-radius:13px;background:var(--card);border:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;transition:var(--trans)}
+.ct-card:hover{border-color:rgba(0,229,255,.18);transform:translateX(4px)}
+.ct-ico{width:42px;height:42px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.12)}
+.ct-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.ct-val{font-size:14.5px;font-weight:600;line-height:1.5}
+.soc-links{display:flex;gap:10px;margin-top:6px}
+.soc-link{width:42px;height:42px;border-radius:11px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;transition:var(--trans)}
+.soc-link:hover{background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.3);transform:translateY(-2px)}
+
+/* ===== FOOTER ===== */
+#footer{padding:72px 0 0;position:relative}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:44px;margin-bottom:52px}
+.ft-brand .nav-logo{margin-bottom:14px}
+.ft-desc{font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:18px;max-width:280px}
+.ft-hd{font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:18px}
+.ft-links li{margin-bottom:9px}
+.ft-links a{font-size:13.5px;color:var(--muted)}
+.ft-links a:hover{color:var(--primary);padding-left:4px}
+.nl-form{display:flex;gap:8px}
+.nl-form input{flex:1;padding:11px 15px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid var(--border);color:var(--text);font-size:13.5px}
+.nl-form input:focus{border-color:rgba(0,229,255,.4)}
+.nl-form button{padding:11px 18px;border-radius:9px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--bg);font-weight:700;font-size:13.5px;white-space:nowrap;transition:var(--trans)}
+.nl-form button:hover{box-shadow:var(--glow-p)}
+.ft-btm{padding:22px 0;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.ft-copy{font-size:12.5px;color:var(--muted)}
+.ft-btm-links{display:flex;gap:22px}
+.ft-btm-links a{font-size:12.5px;color:var(--muted)}
+.ft-btm-links a:hover{color:var(--primary)}
+
+/* ===== BACK TO TOP ===== */
+#btt{position:fixed;bottom:28px;right:28px;z-index:99995;width:46px;height:46px;border-radius:13px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);backdrop-filter:blur(10px);color:var(--primary);font-size:19px;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(20px);transition:var(--trans)}
+#btt.vis{opacity:1;visibility:visible;transform:translateY(0)}
+#btt:hover{background:rgba(0,229,255,.18);transform:translateY(-2px);box-shadow:0 0 24px rgba(0,229,255,.2)}
+
+/* ===== REVEAL ANIMATIONS ===== */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .65s ease,transform .65s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ===== GRADIENT IMAGE PLACEHOLDERS ===== */
+.g1{background:linear-gradient(135deg,#0e4429,#064e3b,#134e4a)}
+.g2{background:linear-gradient(135deg,#1e1b4b,#312e81,#3730a3)}
+.g3{background:linear-gradient(135deg,#4a1942,#6b21a8,#7c3aed)}
+.g4{background:linear-gradient(135deg,#0c4a6e,#075985,#0369a1)}
+.g5{background:linear-gradient(135deg,#422006,#78350f,#92400e)}
+.g6{background:linear-gradient(135deg,#14532d,#166534,#15803d)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .pr-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  .ct-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .st-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  #navbar{padding:0 18px}
+  .nav-menu,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .h-card{flex-direction:column;gap:14px}
+  .hc-div{width:36px;height:1px}
+  .mp-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .wu-grid,.sv-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .ft-btm{flex-direction:column;text-align:center}
+  .st-grid{gap:12px}
+  .st-num{font-size:30px}
+  .st-item{padding:22px 10px}
+  .nl-form{flex-direction:column}
+  .h-btns{flex-direction:column;align-items:center}
+  .btn-p,.btn-s{width:100%;justify-content:center}
+}
+@media(max-width:480px){
+  .cat-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">
+    <div class="ld-icon"><div class="ld-bag"></div><div class="ld-arr"></div></div>
+    <div class="ld-txt">AcquireShop</div>
+  </div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scrollProg"></div>
+
+<!-- CURSOR GLOW -->
+<div id="cursorGlow"></div>
+
+<!-- PARTICLES -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nl-icon"><div class="nl-bag"></div><div class="nl-arr"></div></div>
+    <div class="nl-text">AcquireShop</div>
+  </a>
+  <div class="nav-menu">
+    <a href="#hero" class="active">Home</a>
+    <a href="#marketplace">Marketplace</a>
+    <a href="#categories">Categories</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#marketplace" class="nav-cta">Get Started</a>
+  <button class="hamburger" id="hamBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#hero" class="active">Home</a>
+  <a href="#marketplace">Marketplace</a>
+  <a href="#categories">Categories</a>
+  <a href="#features">Features</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-grid"></div>
+  <div class="h-blob hb1"></div>
+  <div class="h-blob hb2"></div>
+  <div class="h-blob hb3"></div>
+  <div class="h-content">
+    <h1 class="h-title">
+      <span class="line">Acquire the Next</span>
+      <span class="line grad-text" id="heroTyped"></span><span class="type-cursor"></span>
+    </h1>
+    <p class="h-sub">Buy verified online businesses with confidence and grow your digital portfolio with the world's most trusted marketplace.</p>
+    <div class="h-btns">
+      <a href="#marketplace" class="btn-p" onclick="ripple(event)">
+        Explore Marketplace
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="#contact" class="btn-s">
+        Sell Your Business
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 17 9.2-9.2M17 17V7H7"/></svg>
+      </a>
+    </div>
+    <div class="h-card">
+      <div class="hc-stat"><div class="hc-num grad-text">10,000+</div><div class="hc-lbl">Businesses</div></div>
+      <div class="hc-div"></div>
+      <div class="hc-stat"><div class="hc-num grad-text">$500M+</div><div class="hc-lbl">Total Sales</div></div>
+      <div class="hc-div"></div>
+      <div class="hc-stat"><div class="hc-num grad-text">99%</div><div class="hc-lbl">Success Rate</div></div>
+    </div>
+  </div>
+  <div class="h-scroll"><span>Scroll</span><div class="h-mouse"></div></div>
+</section>
+
+<!-- MARKETPLACE -->
+<section id="marketplace">
+  <div class="wrap">
+    <div class="mp-head rv">
+      <div class="badge">Marketplace</div>
+      <h2 class="stitle">Featured <span class="grad-text">Businesses</span></h2>
+      <p class="ssub">Handpicked, verified digital businesses ready for immediate acquisition and growth.</p>
+    </div>
+    <div class="mp-grid">
+      <div class="biz-card rv d1">
+        <div class="bc-img"><div class="bc-img-ph g1">🛒</div><span class="bc-cat">eCommerce</span><span class="bc-price">$145,000</span></div>
+        <div class="bc-body">
+          <h3 class="bc-name">GreenCart Organic Store</h3>
+          <div class="bc-stats"><div class="bc-stat"><div class="bc-stat-l">Revenue/mo</div><div class="bc-stat-v">$18,500</div></div><div class="bc-stat"><div class="bc-stat-l">Profit/mo</div><div class="bc-stat-v grn">$6,200</div></div></div>
+          <div class="bc-foot"><div><span class="bc-stars">★★★★★</span><span class="bc-rnum">5.0</span></div><button class="btn-buy" onclick="ripple(event)">Buy Now</button></div>
+        </div>
+      </div>
+      <div class="biz-card rv d2">
+        <div class="bc-img"><div class="bc-img-ph g2">🚀</div><span class="bc-cat">SaaS</span><span class="bc-price">$320,000</span></div>
+        <div class="bc-body">
+          <h3 class="bc-name">CloudSync Pro Tool</h3>
+          <div class="bc-stats"><div class="bc-stat"><div class="bc-stat-l">Revenue/mo</div><div class="bc-stat-v">$42,000</div></div><div class="bc-stat"><div class="bc-stat-l">Profit/mo</div><div class="bc-stat-v grn">$28,500</div></div></div>
+          <div class="bc-foot"><div><span class="bc-stars">★★★★★</span><span class="bc-rnum">4.9</span></div><button class="btn-buy" onclick="ripple(event)">Buy Now</button></div>
+        </div>
+      </div>
+      <div class="biz-card rv d3">
+        <div class="bc-img"><div class="bc-img-ph g3">🤖</div><span class="bc-cat">AI Startup</span><span class="bc-price">$275,000</span></div>
+        <div class="bc-body">
+          <h3 class="bc-name">NeuroWrite AI Content</h3>
+          <div class="bc-stats"><div class="bc-stat"><div class="bc-stat-l">Revenue/mo</div><div class="bc-stat-v">$35,200</div></div><div class="bc-stat"><div class="bc-stat-l">Profit/mo</div><div class="bc-stat-v grn">$22,100</div></div></div>
+          <div class="bc-foot"><div><span class="bc-stars">★★★★☆</span><span class="bc-rnum">4.7</span></div><button class="btn-buy" onclick="ripple(event)">Buy Now</button></div>
+        </div>
+      </div>
+      <div class="biz-card rv d1">
+        <div class="bc-img"><div class="bc-img-ph g4">📦</div><span class="bc-cat">Amazon FBA</span><span class="bc-price">$89,000</span></div>
+        <div class="bc-body">
+          <h3 class="bc-name">HomeEssentials FBA</h3>
+          <div class="bc-stats"><div class="bc-stat"><div class="bc-stat-l">Revenue/mo</div><div class="bc-stat-v">$24,800</div></div><div class="bc-stat"><div class="bc-stat-l">Profit/mo</div><div class="bc-stat-v grn">$5,400</div></div></div>
+          <div class="bc-foot"><div><span class="bc-stars">★★★★★</span><span class="bc-rnum">4.8</span></div><button class="btn-buy" onclick="ripple(event)">Buy Now</button></div>
+        </div>
+      </div>
+      <div class="biz-card rv d2">
+        <div class="bc-img"><div class="bc-img-ph g5">📱</div><span class="bc-cat">Mobile App</span><span class="bc-price">$195,000</span></div>
+        <div class="bc-body">
+          <h3 class="bc-name">FitTrack Wellness App</h3>
+          <div class="bc-stats"><div class="bc-stat"><div class="bc-stat-l">Revenue/mo</div><div class="bc-stat-v">$15,600</div></div><div class="bc-stat"><div class="bc-stat-l">Profit/mo</div><div class="bc-stat-v grn">$11,200</div></div></div>
+          <div class="bc-foot"><div><span class="bc-stars">★★★★★</span><span class="bc-rnum">4.9</span></div><button class="btn-buy" onclick="ripple(event)">Buy Now</button></div>
+        </div>
+      </div>
+      <div class="biz-card rv d3">
+        <div class="bc-img"><div class="bc-img-ph g6">🌐</div><span class="bc-cat">Domain</span><span class="bc-price">$42,000</span></div>
+        <div class="bc-body">
+          <h3 class="bc-name">TechVault.com Premium</h3>
+          <div class="bc-stats"><div class="bc-stat"><div class="bc-stat-l">Domain Age</div><div class="bc-stat-v">12 Years</div></div><div class="bc-stat"><div class="bc-stat-l">Monthly Traffic</div><div class="bc-stat-v grn">85K Visits</div></div></div>
+          <div class="bc-foot"><div><span class="bc-stars">★★★★☆</span><span class="bc-rnum">4.6</span></div><button class="btn-buy" onclick="ripple(event)">Buy Now</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="va-wrap rv"><a href="#" class="btn-out">View All Businesses <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="sec-line"></div>
+  <div class="wrap">
+    <div class="cat-head rv">
+      <div class="badge">Categories</div>
+      <h2 class="stitle">Browse by <span class="grad-text">Category</span></h2>
+      <p class="ssub">Explore businesses across every digital vertical — from SaaS empires to premium domains.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card rv d1"><div class="cat-icon">🛒</div><div class="cat-name">eCommerce</div><div class="cat-cnt">2,340 businesses</div></div>
+      <div class="cat-card rv d2"><div class="cat-icon">🚀</div><div class="cat-name">SaaS</div><div class="cat-cnt">1,820 businesses</div></div>
+      <div class="cat-card rv d3"><div class="cat-icon">🤖</div><div class="cat-name">AI Startup</div><div class="cat-cnt">960 businesses</div></div>
+      <div class="cat-card rv d4"><div class="cat-icon">📦</div><div class="cat-name">Amazon FBA</div><div class="cat-cnt">1,450 businesses</div></div>
+      <div class="cat-card rv d1"><div class="cat-icon">🌐</div><div class="cat-name">Domains</div><div class="cat-cnt">3,200 domains</div></div>
+      <div class="cat-card rv d2"><div class="cat-icon">📱</div><div class="cat-name">Mobile Apps</div><div class="cat-cnt">780 businesses</div></div>
+      <div class="cat-card rv d3"><div class="cat-icon">📝</div><div class="cat-name">Blogs</div><div class="cat-cnt">1,120 businesses</div></div>
+      <div class="cat-card rv d4"><div class="cat-icon">🏢</div><div class="cat-name">Agencies</div><div class="cat-cnt">540 businesses</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="features">
+  <div class="sec-line"></div>
+  <div class="wrap">
+    <div class="wu-head rv">
+      <div class="badge">Why AcquireShop</div>
+      <h2 class="stitle">Built for <span class="grad-text">Serious Entrepreneurs</span></h2>
+      <p class="ssub">Every feature designed to make buying and selling digital businesses seamless and secure.</p>
+    </div>
+    <div class="wu-grid">
+      <div class="wu-card rv d1"><div class="wu-ico">✓</div><h3 class="wu-title">Verified Businesses</h3><p class="wu-desc">Every listing undergoes rigorous verification — traffic, revenue, and ownership are validated before going live.</p></div>
+      <div class="wu-card rv d2"><div class="wu-ico">🔒</div><h3 class="wu-title">Secure Escrow</h3><p class="wu-desc">Funds are held in escrow until every condition is met, protecting both buyers and sellers throughout the process.</p></div>
+      <div class="wu-card rv d3"><div class="wu-ico">💳</div><h3 class="wu-title">Safe Payments</h3><p class="wu-desc">Bank-level encryption with multiple payment options — wire transfers, crypto, and structured installments.</p></div>
+      <div class="wu-card rv d1"><div class="wu-ico">⚡</div><h3 class="wu-title">Instant Ownership Transfer</h3><p class="wu-desc">Automated asset transfer workflow ensures you get full ownership of domains, code, accounts, and intellectual property.</p></div>
+      <div class="wu-card rv d2"><div class="wu-ico">🎯</div><h3 class="wu-title">Expert Support</h3><p class="wu-desc">Dedicated M&A advisors guide you through due diligence, negotiations, and post-acquisition integration.</p></div>
+      <div class="wu-card rv d3"><div class="wu-ico">🌍</div><h3 class="wu-title">Global Marketplace</h3><p class="wu-desc">Connect with entrepreneurs across 120+ countries. Multi-currency support and localized experience for every region.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="sec-line"></div>
+  <div class="wrap">
+    <div class="st-grid">
+      <div class="st-item rv d1"><div class="st-num grad-text"><span class="ctr" data-t="10000">0</span>+</div><div class="st-lbl">Businesses</div></div>
+      <div class="st-item rv d2"><div class="st-num grad-text">$<span class="ctr" data-t="500">0</span>M+</div><div class="st-lbl">Sales Completed</div></div>
+      <div class="st-item rv d3"><div class="st-num grad-text"><span class="ctr" data-t="25000">0</span>+</div><div class="st-lbl">Entrepreneurs</div></div>
+      <div class="st-item rv d4"><div class="st-num grad-text"><span class="ctr" data-t="99">0</span>%</div><div class="st-lbl">Success Rate</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-line"></div>
+  <div class="wrap">
+    <div class="sv-head rv">
+      <div class="badge">Services</div>
+      <h2 class="stitle">End-to-End <span class="grad-text">Business Services</span></h2>
+      <p class="ssub">From valuation to marketing, we provide everything you need to succeed in the digital business ecosystem.</p>
+    </div>
+    <div class="sv-grid">
+      <div class="sv-card rv d1"><div class="sv-ico">📊</div><h3 class="sv-title">Business Valuation</h3><p class="sv-desc">Get accurate, data-driven valuations using our proprietary algorithm that analyzes 50+ performance metrics.</p><a href="#" class="sv-link">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <div class="sv-card rv d2"><div class="sv-ico">🤝</div><h3 class="sv-title">Business Brokerage</h3><p class="sv-desc">Our expert brokers handle negotiations, due diligence, and closing to maximize your deal value.</p><a href="#" class="sv-link">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <div class="sv-card rv d3"><div class="sv-ico">💻</div><h3 class="sv-title">Website Development</h3><p class="sv-desc">Build or scale your digital business with our world-class development team specializing in modern tech stacks.</p><a href="#" class="sv-link">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <div class="sv-card rv d1"><div class="sv-ico">🔍</div><h3 class="sv-title">SEO Optimization</h3><p class="sv-desc">Boost organic visibility and traffic with proven SEO strategies tailored for digital businesses and marketplaces.</p><a href="#" class="sv-link">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <div class="sv-card rv d2"><div class="sv-ico">📣</div><h3 class="sv-title">Digital Marketing</h3><p class="sv-desc">Scale revenue with performance marketing, paid acquisition, email campaigns, and conversion rate optimization.</p><a href="#" class="sv-link">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <div class="sv-card rv d3"><div class="sv-ico">💰</div><h3 class="sv-title">Investment Consulting</h3><p class="sv-desc">Get strategic guidance on building and managing a portfolio of digital businesses for maximum returns.</p><a href="#" class="sv-link">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="sec-line"></div>
+  <div class="wrap">
+    <div class="pr-head rv">
+      <div class="badge">Pricing</div>
+      <h2 class="stitle">Simple, Transparent <span class="grad-text">Pricing</span></h2>
+      <p class="ssub">Choose the plan that fits your ambition. No hidden fees, no surprises.</p>
+    </div>
+    <div class="pr-grid">
+      <div class="pr-card rv d1">
+        <div class="pr-name">Starter</div>
+        <div class="pr-desc">Perfect for first-time buyers exploring the marketplace.</div>
+        <div class="pr-amt">$0</div><div class="pr-per">/month</div>
+        <ul class="pr-feats">
+          <li><span class="pr-chk">✓</span> Browse all listings</li>
+          <li><span class="pr-chk">✓</span> Basic business analytics</li>
+          <li><span class="pr-chk">✓</span> Email support</li>
+          <li><span class="pr-chk">✓</span> 1 listing per month</li>
+          <li><span class="pr-chk">✓</span> Community access</li>
+        </ul>
+        <button class="pr-btn gho" onclick="ripple(event)">Get Started Free</button>
+      </div>
+      <div class="pr-card feat rv d2">
+        <div class="pr-badge">Most Popular</div>
+        <div class="pr-name">Professional</div>
+        <div class="pr-desc">For serious entrepreneurs building a portfolio.</div>
+        <div class="pr-amt">$99</div><div class="pr-per">/month</div>
+        <ul class="pr-feats">
+          <li><span class="pr-chk">✓</span> Everything in Starter</li>
+          <li><span class="pr-chk">✓</span> Advanced analytics &amp; insights</li>
+          <li><span class="pr-chk">✓</span> Priority support (24/7)</li>
+          <li><span class="pr-chk">✓</span> Unlimited listings</li>
+          <li><span class="pr-chk">✓</span> Verified seller badge</li>
+          <li><span class="pr-chk">✓</span> Reduced transaction fees</li>
+        </ul>
+        <button class="pr-btn pri" onclick="ripple(event)">Start Professional</button>
+      </div>
+      <div class="pr-card rv d3">
+        <div class="pr-name">Enterprise</div>
+        <div class="pr-desc">For funds, agencies, and high-volume traders.</div>
+        <div class="pr-amt">$399</div><div class="pr-per">/month</div>
+        <ul class="pr-feats">
+          <li><span class="pr-chk">✓</span> Everything in Professional</li>
+          <li><span class="pr-chk">✓</span> Dedicated account manager</li>
+          <li><span class="pr-chk">✓</span> API access</li>
+          <li><span class="pr-chk">✓</span> Custom deal structuring</li>
+          <li><span class="pr-chk">✓</span> White-label options</li>
+          <li><span class="pr-chk">✓</span> Zero transaction fees</li>
+        </ul>
+        <button class="pr-btn gho" onclick="ripple(event)">Contact Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="sec-line"></div>
+  <div class="wrap">
+    <div class="ts-head rv">
+      <div class="badge">Testimonials</div>
+      <h2 class="stitle">Trusted by <span class="grad-text">Entrepreneurs Worldwide</span></h2>
+      <p class="ssub">Real stories from real people who have scaled their ambitions through AcquireShop.</p>
+    </div>
+    <div class="car-wrap rv">
+      <div class="car-track" id="carTrack">
+        <div class="car-slide"><div class="ts-card"><div class="ts-stars">★★★★★</div><p class="ts-text">"AcquireShop completely transformed how I invest in digital businesses. The verification process gave me the confidence to make my first six-figure acquisition within weeks of joining."</p><div class="ts-author"><div class="ts-avatar">MR</div><div class="ts-info"><div class="ts-name">Marcus Reynolds</div><div class="ts-biz">Purchased: SaaS Analytics Platform</div></div></div></div></div>
+        <div class="car-slide"><div class="ts-card"><div class="ts-stars">★★★★★</div><p class="ts-text">"I sold my eCommerce brand for 3.2x revenue — something I never thought possible. The team handled everything from valuation to closing. Absolutely world-class experience."</p><div class="ts-author"><div class="ts-avatar">SK</div><div class="ts-info"><div class="ts-name">Sarah Kim</div><div class="ts-biz">Sold: Luxury Fashion Store</div></div></div></div></div>
+        <div class="car-slide"><div class="ts-card"><div class="ts-stars">★★★★★</div><p class="ts-text">"The escrow system and due diligence support made buying my AI startup completely stress-free. I've since acquired two more businesses through AcquireShop."</p><div class="ts-author"><div class="ts-avatar">JD</div><div class="ts-info"><div class="ts-name">James Donovan</div><div class="ts-biz">Purchased: AI Content Generator</div></div></div></div></div>
+        <div class="car-slide"><div class="ts-card"><div class="ts-stars">★★★★★</div><p class="ts-text">"As a fund manager, I need reliable data and secure transactions at scale. AcquireShop's Enterprise plan delivers both. Our portfolio has grown 4x in 18 months."</p><div class="ts-author"><div class="ts-avatar">LP</div><div class="ts-info"><div class="ts-name">Laura Petrov</div><div class="ts-biz">Purchased: Multiple Digital Assets</div></div></div></div></div>
+        <div class="car-slide"><div class="ts-card"><div class="ts-stars">★★★★☆</div><p class="ts-text">"The marketplace quality is unmatched. Every listing is thoroughly vetted. I found my perfect Amazon FBA business within the first week and it's been profitable since day one."</p><div class="ts-author"><div class="ts-avatar">AT</div><div class="ts-info"><div class="ts-name">Alex Tanaka</div><div class="ts-biz">Purchased: Amazon FBA Brand</div></div></div></div></div>
+      </div>
+      <div class="car-dots" id="carDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="sec-line"></div>
+  <div class="wrap">
+    <div class="faq-head rv">
+      <div class="badge">FAQ</div>
+      <h2 class="stitle">Frequently Asked <span class="grad-text">Questions</span></h2>
+      <p class="ssub">Everything you need to know about buying and selling on AcquireShop.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item rv d1"><button class="faq-q">How does the buying process work?<span class="faq-ico">+</span></button><div class="faq-a"><div class="faq-a-in">Once you find a business you're interested in, you can make an offer or buy it at the listed price. Funds are held in our secure escrow while we verify the transfer of all assets — domains, code, accounts, and intellectual property. Once everything is confirmed, the funds are released to the seller.</div></div></div>
+      <div class="faq-item rv d2"><button class="faq-q">How are businesses verified?<span class="faq-ico">+</span></button><div class="faq-a"><div class="faq-a-in">Our verification team analyzes traffic data via Google Analytics, revenue streams from payment processor statements, profit margins, and validates legal ownership. We also check for red flags like black-hat SEO or artificial traffic inflation.</div></div></div>
+      <div class="faq-item rv d3"><button class="faq-q">What payment methods are accepted?<span class="faq-ico">+</span></button><div class="faq-a"><div class="faq-a-in">We accept wire transfers, credit/debit cards, and select cryptocurrencies (BTC, ETH, USDC). For Enterprise clients, we also support structured installment plans and escrow-backed financing options.</div></div></div>
+      <div class="faq-item rv d4"><button class="faq-q">How long does a typical transaction take?<span class="faq-ico">+</span></button><div class="faq-a"><div class="faq-a-in">Most transactions complete within 7-14 business days. Simple domain transfers can happen in as little as 24 hours, while complex SaaS acquisitions with code audits may take up to 30 days.</div></div></div>
+      <div class="faq-item rv d5"><button class="faq-q">What fees does AcquireShop charge?<span class="faq-ico">+</span></button><div class="faq-a"><div class="faq-a-in">Starter plans have a standard 10% transaction fee. Professional members pay 5%, and Enterprise members enjoy 0% transaction fees. There are no listing fees on any plan. All pricing is transparent with no hidden charges.</div></div></div>
+      <div class="faq-item rv d5"><button class="faq-q">Can I sell my business if it's not profitable yet?<span class="faq-ico">+</span></button><div class="faq-a"><div class="faq-a-in">Yes! We accept businesses at various stages — including pre-revenue startups with strong growth potential, apps with significant user bases, and domains with inherent value. Our valuation team will help you determine a fair asking price.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-line"></div>
+  <div class="wrap">
+    <div class="ct-head rv">
+      <div class="badge">Contact</div>
+      <h2 class="stitle">Let's Start a <span class="grad-text">Conversation</span></h2>
+      <p class="ssub">Whether you're buying, selling, or just exploring — we're here to help.</p>
+    </div>
+    <div class="ct-grid">
+      <form class="ct-form rv d1" onsubmit="submitContact(event)">
+        <div class="f-row">
+          <div class="fg"><label for="cName">Full Name</label><input type="text" id="cName" placeholder="John Doe" required></div>
+          <div class="fg"><label for="cEmail">Email Address</label><input type="email" id="cEmail" placeholder="john@example.com" required></div>
+        </div>
+        <div class="f-row">
+          <div class="fg"><label for="cPhone">Phone Number</label><input type="tel" id="cPhone" placeholder="+1 (555) 000-0000"></div>
+          <div class="fg"><label for="cType">Business Type</label><select id="cType"><option value="">Select a type</option><option>eCommerce Store</option><option>SaaS Product</option><option>AI Startup</option><option>Amazon FBA</option><option>Domain</option><option>Mobile App</option><option>Other</option></select></div>
+        </div>
+        <div class="fg"><label for="cMsg">Message</label><textarea id="cMsg" placeholder="Tell us about your needs..." required></textarea></div>
+        <button type="submit" class="btn-p" style="width:100%;justify-content:center" onclick="ripple(event)">Send Message <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="m22 2-11 11"/></svg></button>
+      </form>
+      <div class="ct-info rv d2">
+        <div class="ct-card"><div class="ct-ico">📍</div><div><div class="ct-lbl">Headquarters</div><div class="ct-val">350 Fifth Avenue, Suite 4200<br>New York, NY 10118</div></div></div>
+        <div class="ct-card"><div class="ct-ico">✉️</div><div><div class="ct-lbl">Email</div><div class="ct-val">hello@acquireshop.com</div></div></div>
+        <div class="ct-card"><div class="ct-ico">📞</div><div><div class="ct-lbl">Phone</div><div class="ct-val">+1 (888) 555-0199</div></div></div>
+        <div class="ct-card"><div class="ct-ico">🕐</div><div><div class="ct-lbl">Business Hours</div><div class="ct-val">Mon – Fri: 9AM – 6PM EST</div></div></div>
+        <div class="soc-links">
+          <a href="#" class="soc-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="soc-link" aria-label="LinkedIn">in</a>
+          <a href="#" class="soc-link" aria-label="GitHub">⌨</a>
+          <a href="#" class="soc-link" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="sec-line"></div>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href="#hero" class="nav-logo"><div class="nl-icon"><div class="nl-bag"></div><div class="nl-arr"></div></div><div class="nl-text">AcquireShop</div></a>
+        <p class="ft-desc">The world's most trusted marketplace for buying and selling digital businesses. Empowering entrepreneurs to build, buy, and scale.</p>
+        <div class="soc-links">
+          <a href="#" class="soc-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="soc-link" aria-label="LinkedIn">in</a>
+          <a href="#" class="soc-link" aria-label="GitHub">⌨</a>
+          <a href="#" class="soc-link" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="ft-hd">Marketplace</h4>
+        <ul class="ft-links"><li><a href="#">Browse Businesses</a></li><li><a href="#">Sell a Business</a></li><li><a href="#">Recent Sales</a></li><li><a href="#">Premium Listings</a></li><li><a href="#">New Arrivals</a></li></ul>
+      </div>
+      <div>
+        <h4 class="ft-hd">Company</h4>
+        <ul class="ft-links"><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Press Kit</a></li><li><a href="#">Partners</a></li></ul>
+      </div>
+      <div>
+        <h4 class="ft-hd">Newsletter</h4>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;line-height:1.7">Get weekly insights on digital business acquisitions and marketplace updates.</p>
+        <form class="nl-form" onsubmit="submitNL(event)"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form>
+      </div>
+    </div>
+    <div class="ft-btm">
+      <div class="ft-copy">&copy; 2025 AcquireShop. All rights reserved.</div>
+      <div class="ft-btm-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="btt" aria-label="Back to top">↑</button>
+
+<script>
+/* ===== LOADER ===== */
+window.addEventListener('load', function() {
+  setTimeout(function() { document.getElementById('loader').classList.add('done'); }, 1800);
+});
+
+/* ===== CURSOR GLOW ===== */
+var cGlow = document.getElementById('cursorGlow');
+var mx = -500, my = -500;
+document.addEventListener('mousemove', function(e) { mx = e.clientX; my = e.clientY; });
+(function cursorLoop() {
+  cGlow.style.left = mx + 'px';
+  cGlow.style.top = my + 'px';
+  requestAnimationFrame(cursorLoop);
+})();
+if ('ontouchstart' in window) cGlow.style.display = 'none';
+
+/* ===== PARTICLES ===== */
+var pCvs = document.getElementById('particleCanvas');
+var pCtx = pCvs.getContext('2d');
+var pts = [];
+function resizePCvs() { pCvs.width = window.innerWidth; pCvs.height = window.innerHeight; }
+resizePCvs();
+window.addEventListener('resize', resizePCvs);
+
+function Pt() { this.reset(); }
+Pt.prototype.reset = function() {
+  this.x = Math.random() * pCvs.width;
+  this.y = Math.random() * pCvs.height;
+  this.r = Math.random() * 1.4 + 0.4;
+  this.dx = (Math.random() - 0.5) * 0.28;
+  this.dy = (Math.random() - 0.5) * 0.28;
+  this.o = Math.random() * 0.35 + 0.08;
+};
+Pt.prototype.update = function() {
+  this.x += this.dx; this.y += this.dy;
+  if (this.x < 0 || this.x > pCvs.width || this.y < 0 || this.y > pCvs.height) this.reset();
+};
+Pt.prototype.draw = function() {
+  pCtx.beginPath();
+  pCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+  pCtx.fillStyle = 'rgba(0,229,255,' + this.o + ')';
+  pCtx.fill();
+};
+for (var i = 0; i < 55; i++) pts.push(new Pt());
+
+(function animPts() {
+  pCtx.clearRect(0, 0, pCvs.width, pCvs.height);
+  for (var i = 0; i < pts.length; i++) {
+    pts[i].update(); pts[i].draw();
+    for (var j = i + 1; j < pts.length; j++) {
+      var dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 110) {
+        pCtx.beginPath();
+        pCtx.moveTo(pts[i].x, pts[i].y);
+        pCtx.lineTo(pts[j].x, pts[j].y);
+        pCtx.strokeStyle = 'rgba(0,229,255,' + (0.055 * (1 - d / 110)) + ')';
+        pCtx.lineWidth = 0.5;
+        pCtx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animPts);
+})();
+
+/* ===== SCROLL PROGRESS ===== */
+var sProg = document.getElementById('scrollProg');
+window.addEventListener('scroll', function() {
+  var st = document.documentElement.scrollTop;
+  var sh = document.documentElement.scrollHeight - window.innerHeight;
+  sProg.style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+});
+
+/* ===== STICKY NAVBAR ===== */
+var nav = document.getElementById('navbar');
+window.addEventListener('scroll', function() { nav.classList.toggle('scrolled', window.scrollY > 50); });
+
+/* ===== HAMBURGER ===== */
+var ham = document.getElementById('hamBtn');
+var mob = document.getElementById('mobMenu');
+ham.addEventListener('click', function() {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+  document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+});
+mob.querySelectorAll('a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    ham.classList.remove('open'); mob.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ===== ACTIVE NAV ===== */
+var secs = document.querySelectorAll('section[id]');
+var allNavLinks = document.querySelectorAll('.nav-menu a, .mob-menu a');
+function updateActive() {
+  var sp = window.scrollY + 160;
+  secs.forEach(function(s) {
+    var t = s.offsetTop, h = s.offsetHeight, id = s.getAttribute('id');
+    if (sp >= t && sp < t + h) {
+      allNavLinks.forEach(function(l) {
+        l.classList.remove('active');
+        if (l.getAttribute('href') === '#' + id) l.classList.add('active');
+      });
+    }
+  });
+}
+window.addEventListener('scroll', updateActive);
+
+/* ===== BACK TO TOP ===== */
+var btt = document.getElementById('btt');
+window.addEventListener('scroll', function() { btt.classList.toggle('vis', window.scrollY > 600); });
+btt.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+/* ===== REVEAL ON SCROLL ===== */
+var rvs = document.querySelectorAll('.rv');
+var rvObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+rvs.forEach(function(el) { rvObs.observe(el); });
+
+/* ===== ANIMATED COUNTERS ===== */
+var ctrs = document.querySelectorAll('.ctr');
+var ctrDone = false;
+var statsSec = document.getElementById('stats');
+var ctrObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting && !ctrDone) {
+      ctrDone = true;
+      ctrs.forEach(function(c) {
+        var tgt = parseInt(c.getAttribute('data-t'));
+        var dur = 2000, start = performance.now();
+        (function tick(now) {
+          var p = Math.min((now - start) / dur, 1);
+          var ease = 1 - Math.pow(1 - p, 3);
+          c.textContent = Math.floor(ease * tgt).toLocaleString();
+          if (p < 1) requestAnimationFrame(tick);
+          else c.textContent = tgt.toLocaleString();
+        })(start);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+ctrObs.observe(statsSec);
+
+/* ===== TYPING EFFECT ===== */
+var typeEl = document.getElementById('heroTyped');
+var typeWords = ['Great Online Business', 'Profitable SaaS Product', 'High-Growth AI Startup', 'Thriving eCommerce Store'];
+var wIdx = 0, cIdx = 0, deleting = false;
+function typeLoop() {
+  var word = typeWords[wIdx];
+  if (!deleting) {
+    typeEl.textContent = word.substring(0, cIdx + 1);
+    cIdx++;
+    if (cIdx === word.length) { deleting = true; setTimeout(typeLoop, 2200); return; }
+    setTimeout(typeLoop, 80);
+  } else {
+    typeEl.textContent = word.substring(0, cIdx - 1);
+    cIdx--;
+    if (cIdx === 0) { deleting = false; wIdx = (wIdx + 1) % typeWords.length; setTimeout(typeLoop, 400); return; }
+    setTimeout(typeLoop, 40);
+  }
+}
+setTimeout(typeLoop, 2200);
+
+/* ===== CAROUSEL ===== */
+var carTrack = document.getElementById('carTrack');
+var carDots = document.getElementById('carDots');
+var slides = carTrack.children;
+var curSlide = 0, autoInt;
+
+for (var i = 0; i < slides.length; i++) {
+  var dot = document.createElement('button');
+  dot.className = 'car-dot' + (i === 0 ? ' active' : '');
+  dot.setAttribute('data-i', i);
+  dot.addEventListener('click', function() { goSlide(parseInt(this.getAttribute('data-i'))); });
+  carDots.appendChild(dot);
+}
+function goSlide(idx) {
+  curSlide = idx;
+  carTrack.style.transform = 'translateX(-' + (idx * 100) + '%)';
+  var dots = carDots.querySelectorAll('.car-dot');
+  for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('active', i === idx);
+  clearInterval(autoInt); autoInt = setInterval(nextSlide, 5000);
+}
+function nextSlide() { goSlide((curSlide + 1) % slides.length); }
+autoInt = setInterval(nextSlide, 5000);
+
+/* ===== FAQ ===== */
+document.querySelectorAll('.faq-q').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var item = this.parentElement, ans = item.querySelector('.faq-a'), isOn = item.classList.contains('on');
+    document.querySelectorAll('.faq-item').forEach(function(f) { f.classList.remove('on'); f.querySelector('.faq-a').style.maxHeight = null; });
+    if (!isOn) { item.classList.add('on'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+  });
+});
+
+/* ===== RIPPLE ===== */
+function ripple(e) {
+  var btn = e.currentTarget, rect = btn.getBoundingClientRect();
+  var sz = Math.max(rect.width, rect.height);
+  var rp = document.createElement('span');
+  rp.className = 'ripple';
+  rp.style.width = rp.style.height = sz + 'px';
+  rp.style.left = (e.clientX - rect.left - sz / 2) + 'px';
+  rp.style.top = (e.clientY - rect.top - sz / 2) + 'px';
+  btn.appendChild(rp);
+  setTimeout(function() { rp.remove(); }, 600);
+}
+
+/* ===== FORM SUBMISSIONS ===== */
+function submitContact(e) {
+  e.preventDefault();
+  var btn = e.target.querySelector('button[type="submit"]');
+  var orig = btn.innerHTML;
+  btn.innerHTML = 'Message Sent! ✓';
+  btn.style.background = 'linear-gradient(135deg,#10B981,#059669)';
+  setTimeout(function() { btn.innerHTML = orig; btn.style.background = ''; e.target.reset(); }, 3000);
+}
+function submitNL(e) {
+  e.preventDefault();
+  var btn = e.target.querySelector('button');
+  var orig = btn.textContent;
+  btn.textContent = 'Subscribed!';
+  setTimeout(function() { btn.textContent = orig; e.target.reset(); }, 3000);
+}
+
+/* ===== SMOOTH SCROLL ===== */
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var href = this.getAttribute('href');
+    if (href === '#') return;
+    var tgt = document.querySelector(href);
+    if (tgt) { e.preventDefault(); window.scrollTo({ top: tgt.offsetTop - 70, behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
